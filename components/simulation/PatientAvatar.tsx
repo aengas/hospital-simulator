@@ -7,27 +7,65 @@ type PatientAvatarProps = {
   size?: 'small' | 'medium' | 'large';
 };
 
-const SIZE_CLASSES = {
-  small: 'w-16 h-16',
-  medium: 'w-24 h-24',
-  large: 'w-48 h-64',
+type SizeConfig = {
+  className: string;
+  sizes: string;
 };
 
-export function PatientAvatar({ patientType, name, size = 'large' }: PatientAvatarProps) {
-    const imagePath = `/characters/patients/patient-${patientType}.png`;
+const SIZE_CONFIGS: Record<string, SizeConfig> = {
+  small: {
+    className: 'w-16 h-16',
+    sizes: '64px',
+  },
+  medium: {
+    className: 'w-24 h-24',
+    sizes: '96px',
+  },
+  large: {
+    className: 'w-48 h-64',
+    sizes: '(max-width: 768px) 192px, 256px',
+  },
+};
 
-    return (
-        <div className="flex flex-col items-center">
-          <div className={`${SIZE_CLASSES[size]} relative`}>
-            <Image src={imagePath}
-                   alt={`Pasient: ${name}`}
-                   fill
-                   className="object-contain"
-                   priority/>
-          </div>
-          {size === 'large' && (
-            <p className="mt-4 text-xl font-semibold text-gray-800">{name}</p>
-          )}
-        </div>
-    );
+function buildImagePath(patientType: PatientType): string {
+  return `/characters/patients/patient-${patientType}.png`;
+}
+
+function buildAltText(name: string): string {
+  return `Pasient: ${name}`;
+}
+
+function shouldShowName(size: string): boolean {
+  return size === 'large';
+}
+
+export function PatientAvatar({ 
+  patientType, 
+  name, 
+  size = 'large' 
+}: PatientAvatarProps) {
+  const config = SIZE_CONFIGS[size];
+  const imagePath = buildImagePath(patientType);
+  const altText = buildAltText(name);
+  const showName = shouldShowName(size);
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className={`${config.className} relative`}>
+        <Image 
+          src={imagePath}
+          alt={altText}
+          fill
+          sizes={config.sizes}
+          className="object-contain"
+          priority
+        />
+      </div>
+      {showName && (
+        <p className="mt-4 text-xl font-semibold text-gray-800">
+          {name}
+        </p>
+      )}
+    </div>
+  );
 }
