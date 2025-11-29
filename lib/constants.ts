@@ -1,5 +1,4 @@
 import type { GameConfig } from "@/types/GameConfig";
-import type { PatientName } from "@/types/PatientName";
 import type { PatientType } from "@/types/PatientType";
 import type { RequestType } from "@/types/RequestType";
 
@@ -9,20 +8,6 @@ export const GAME_CONFIG: GameConfig = {
   pointsPerPatient: 100,
   penaltyPerWaitingPatient: 5,
 };
-
-export const PATIENT_NAMES: PatientName[] = [
-  { name: 'Ola Nordmann', gender: 'male' },
-  { name: 'Kari Hansen', gender: 'female' },
-  { name: 'Per Jensen', gender: 'male' },
-  { name: 'Anne Olsen', gender: 'female' },
-  { name: 'Lars Eriksen', gender: 'male' },
-  { name: 'Ingrid Johansen', gender: 'female' },
-  { name: 'Erik Andersen', gender: 'male' },
-  { name: 'Marit Nilsen', gender: 'female' },
-  { name: 'Jon Pedersen', gender: 'male' },
-  { name: 'Berit Larsen', gender: 'female' },
-];
-
 
 export const MALE_PATIENT_TYPES: PatientType[] = [
   'young-male',

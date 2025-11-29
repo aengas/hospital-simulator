@@ -1,14 +1,26 @@
 import type { Patient } from '@/types/Patient';
 import type { PatientType } from '@/types/PatientType';
-import { PATIENT_NAMES, MALE_PATIENT_TYPES, FEMALE_PATIENT_TYPES, REQUEST_TEMPLATES } from './constants';
+import { MALE_PATIENT_TYPES, FEMALE_PATIENT_TYPES, REQUEST_TEMPLATES } from './constants';
+import { MALE_FIRST_NAMES, FEMALE_FIRST_NAMES, SURNAMES } from './name-constants';
 import { RequestType } from '@/types/RequestType';
 
-function getRandomElement<T>(array: T[]): T {
+function getRandomElement<T>(array: readonly T[]): T {
   return array[Math.floor(Math.random() * array.length)];
 }
 
 function generatePatientNameAndGender(): { name: string; gender: 'male' | 'female' } {
-  return getRandomElement(PATIENT_NAMES);
+  const gender: 'male' | 'female' = Math.random() > 0.5 ? 'male' : 'female';
+
+   const firstName = gender === 'male' 
+    ? getRandomElement(MALE_FIRST_NAMES) 
+    : getRandomElement(FEMALE_FIRST_NAMES);
+
+    const surname = getRandomElement(SURNAMES);
+
+    return {
+    name: `${firstName} ${surname}`,
+    gender
+  };
 }
 
 function generatePatientTypeForGender(gender: 'male' | 'female'): PatientType {
