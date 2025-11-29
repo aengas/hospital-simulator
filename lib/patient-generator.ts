@@ -1,18 +1,19 @@
 import type { Patient } from '@/types/Patient';
 import type { PatientType } from '@/types/PatientType';
-import { PATIENT_NAMES, PATIENT_TYPES, REQUEST_TEMPLATES } from './constants';
+import { PATIENT_NAMES, MALE_PATIENT_TYPES, FEMALE_PATIENT_TYPES, REQUEST_TEMPLATES } from './constants';
 import { RequestType } from '@/types/RequestType';
 
 function getRandomElement<T>(array: T[]): T {
   return array[Math.floor(Math.random() * array.length)];
 }
 
-function generatePatientName(): string {
+function generatePatientNameAndGender(): { name: string; gender: 'male' | 'female' } {
   return getRandomElement(PATIENT_NAMES);
 }
 
-function generatePatientType(): PatientType {
-  return getRandomElement(PATIENT_TYPES);
+function generatePatientTypeForGender(gender: 'male' | 'female'): PatientType {
+  const types = gender === 'male' ? MALE_PATIENT_TYPES : FEMALE_PATIENT_TYPES;
+  return getRandomElement(types);
 }
 
 function generateRequestType(): RequestType {
@@ -31,11 +32,14 @@ function generateRequestType(): RequestType {
 
 export function generatePatient(): Patient {
     const requestType = generateRequestType();
+    const { name, gender } = generatePatientNameAndGender();
+    const type = generatePatientTypeForGender(gender);
 
     return {
         id: crypto.randomUUID(),
-        name: generatePatientName(),
-        type: generatePatientType(),
+        name,
+        gender,
+        type,
         requestType,
         message: REQUEST_TEMPLATES[requestType],
         requiredAction: Math.random() > 0.7 ? 'input' : 'confirm',

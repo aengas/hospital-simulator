@@ -9,6 +9,4 @@ export type PatientType =
   | 'child-boy'
   | 'child-girl'
   | 'teenager-male'
-  | 'teenager-female'
-  | 'wheelchair'
-  | 'walker';
+  | 'teenager-female';

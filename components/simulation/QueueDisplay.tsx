@@ -18,7 +18,8 @@ export function QueueDisplay({ patients }: QueueDisplayProps) {
         <div className="flex gap-4 overflow-x-auto pb-4">
             {patients.map((patient, index) => (
                 <div key={patient.id}
-                     className="flex-shrink-0 relative">
+                     className="flex-shrink-0 relative"
+                     title={patient.name}>
                     <PatientAvatar patientType={patient.type}
                                    name={patient.name}
                                    size="small" />

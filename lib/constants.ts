@@ -1,37 +1,44 @@
 import type { GameConfig } from "@/types/GameConfig";
+import type { PatientName } from "@/types/PatientName";
 import type { PatientType } from "@/types/PatientType";
 import type { RequestType } from "@/types/RequestType";
 
 export const GAME_CONFIG: GameConfig = {
-  patientSpawnInterval: 8000,
+  patientSpawnInterval: 5000,
   maxQueueLength: 10,
   pointsPerPatient: 100,
   penaltyPerWaitingPatient: 5,
 };
 
-export const PATIENT_NAMES = [
-  'Ola Nordmann',
-  'Kari Hansen',
-  'Per Jensen',
-  'Anne Olsen',
-  'Lars Eriksen',
-  'Ingrid Johansen',
-  'Erik Andersen',
-  'Marit Nilsen',
-  'Jon Pedersen',
-  'Berit Larsen',
+export const PATIENT_NAMES: PatientName[] = [
+  { name: 'Ola Nordmann', gender: 'male' },
+  { name: 'Kari Hansen', gender: 'female' },
+  { name: 'Per Jensen', gender: 'male' },
+  { name: 'Anne Olsen', gender: 'female' },
+  { name: 'Lars Eriksen', gender: 'male' },
+  { name: 'Ingrid Johansen', gender: 'female' },
+  { name: 'Erik Andersen', gender: 'male' },
+  { name: 'Marit Nilsen', gender: 'female' },
+  { name: 'Jon Pedersen', gender: 'male' },
+  { name: 'Berit Larsen', gender: 'female' },
 ];
 
-export const PATIENT_TYPES: PatientType[] = [
+
+export const MALE_PATIENT_TYPES: PatientType[] = [
   'young-male',
-  'young-female',
   'middle-aged-male',
-  'middle-aged-female',
   'elderly-male',
+  'child-boy',
+  'teenager-male'
+];
+
+export const FEMALE_PATIENT_TYPES: PatientType[] = [
+  'young-female',
+  'middle-aged-female',
   'elderly-female',
   'pregnant',
-  'child-boy',
   'child-girl',
+  'teenager-female'
 ];
 
 export const REQUEST_TEMPLATES: Record<RequestType, string> = {
