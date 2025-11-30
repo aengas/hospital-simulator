@@ -12,13 +12,6 @@ export function calculateScore(
     return Math.max(0, baseScore - queuePenalty + timeBonus);
 }
 
-export function calculateEfficiency(clicks: number, patientsHandled: number): number {
-    if (patientsHandled === 0) {
-        return 0;
-    }
-    return Math.round((patientsHandled / clicks ) * 100);
-}
-
 export function getPerformanceRating(score: number): string {
   if (score >= 1000) {
     return 'Ekspert';

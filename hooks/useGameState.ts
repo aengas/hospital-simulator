@@ -3,7 +3,6 @@ import type { GameState} from '@/types/GameState';
 
 const INITIAL_STATE: GameState = {
   score: 0,
-  clicks: 0,
   timeElapsed: 0,
   patientsHandled: 0,
   isPlaying: false,
@@ -11,13 +10,6 @@ const INITIAL_STATE: GameState = {
 
 export function useGameState() {
     const [gameState, setGameState] = useState<GameState>(INITIAL_STATE);
-
-    const incrementClicks = useCallback((): void => {
-        setGameState(prev => ({
-        ...prev,
-        clicks: prev.clicks + 1,
-        }));
-    }, []);
 
     const incrementPatientsHandled = useCallback((): void => {
         setGameState(prev => ({
@@ -60,7 +52,6 @@ export function useGameState() {
 
     return {
         gameState,
-        incrementClicks,
         incrementPatientsHandled,
         updateScore,
         updateTimeElapsed,

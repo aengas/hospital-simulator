@@ -13,7 +13,6 @@ import { usePatientQueue } from "@/hooks/usePatientQueue";
 export default function SimuleringPage() {
     const { 
         gameState,
-        incrementClicks,
         incrementPatientsHandled,
         updateScore,
         updateTimeElapsed,
@@ -57,16 +56,10 @@ export default function SimuleringPage() {
     ])
 
     function handlePatientAction() {
-       incrementClicks();
        incrementPatientsHandled();
        removeCurrentPatient();
     }
-
-    function handlePatientDismiss() {
-       incrementClicks();
-       removeCurrentPatient();
-    }
-
+ 
     function handleStartGame(): void {
         resetGame();
         clearQueue();
@@ -92,7 +85,7 @@ export default function SimuleringPage() {
                           {Math.round(gameState.score)} poeng
                         </p>
                         <p className="text-gray-600">
-                          Du håndterte {gameState.patientsHandled} pasienter med {gameState.clicks} klikk
+                          Du håndterte {gameState.patientsHandled} pasienter
                         </p>
                       </div>
                   )}
@@ -132,8 +125,7 @@ export default function SimuleringPage() {
                   
                   <div className="mt-8">
                     <PatientRequest patient={queueState.currentPatient}
-                                    onAction={handlePatientAction}
-                                    onDismiss={handlePatientDismiss} />
+                                    onAction={handlePatientAction} />
                   </div>
                 </div>
               ) : (

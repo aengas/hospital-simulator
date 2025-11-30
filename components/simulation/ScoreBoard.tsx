@@ -1,5 +1,5 @@
 import type { GameState } from "@/types/GameState";
-import { calculateEfficiency, getPerformanceRating } from "@/lib/score-calculator";
+import { getPerformanceRating } from "@/lib/score-calculator";
 
 type ScoreBoardProps = {
   gameState: GameState;
@@ -7,7 +7,6 @@ type ScoreBoardProps = {
 };
 
 export function ScoreBoard({ gameState, queueLength }: ScoreBoardProps) {
-    const efficiency = calculateEfficiency(gameState.clicks, gameState.patientsHandled);
     const rating = getPerformanceRating(gameState.score);
 
     return (
@@ -26,18 +25,8 @@ export function ScoreBoard({ gameState, queueLength }: ScoreBoardProps) {
                 </div>
                 
                 <div>
-                    <p className="text-sm text-gray-600">Antall klikk</p>
-                    <p className="text-2xl font-semibold text-gray-700">{gameState.clicks}</p>
-                </div>
-                
-                <div>
                     <p className="text-sm text-gray-600">I kø</p>
                     <p className="text-2xl font-semibold text-orange-600">{queueLength}</p>
-                </div>
-                
-                <div>
-                    <p className="text-sm text-gray-600">Effektivitet</p>
-                    <p className="text-2xl font-semibold text-purple-600">{efficiency}%</p>
                 </div>
                 
                 <div>

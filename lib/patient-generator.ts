@@ -45,8 +45,6 @@ export function generatePatient(): Patient {
         type,
         requestType,
         message: REQUEST_TEMPLATES[requestType],
-        requiredAction: Math.random() > 0.7 ? 'input' : 'confirm',
-        actionLabel: Math.random() > 0.7 ? 'Angi beløp' : undefined,
         timestamp: Date.now(),
     };
 }

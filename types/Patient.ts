@@ -8,7 +8,5 @@ export type Patient = {
   type: PatientType;
   requestType: RequestType;
   message: string;
-  requiredAction?: 'input' | 'select' | 'confirm';
-  actionLabel?: string;
   timestamp: number;
 };
