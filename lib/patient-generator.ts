@@ -29,17 +29,8 @@ function generatePatientTypeForGender(gender: 'male' | 'female'): PatientType {
 }
 
 function generateRequestType(): RequestType {
-    const types: RequestType[] = [
-        'pay-copayment',
-        'reschedule-appointment',
-        'pay-full-foreign',
-        'urgent-appointment',
-        'cancel-appointment',
-        'check-in',
-        'get-prescription',
-        'ask-question',
-    ];
-    return getRandomElement(types);
+    const allRequestTypes = Object.keys(REQUEST_TEMPLATES) as RequestType[];
+    return getRandomElement(allRequestTypes);
 }
 
 export function generatePatient(): Patient {
