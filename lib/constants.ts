@@ -33,133 +33,155 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     message: 'Hei, jeg lurer på om jeg har fått frikort?',
     imageName: 'patient-middle-aged-female.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Sjekk i pasientfinansiering om pasienten har fått frikort.'
   },
   {
-    message: 'Kollegaen min jobber som elektriker og har fått 50mA strøm i seg. Han har brannskade på begge håndflatene sine!.',
+    message: 'Kollegaen min jobber som elektriker og har fått 50mA strøm i seg. Han har brannskade på begge håndflatene sine!',
     imageName: 'electrician-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Trykk Stans-alarm. Gjør om poliklinikk til innleggelse hjerteovervåkning.'
   },
   {
     message: 'Jeg trenger ny kontroll-time om 3 uker, og jeg trenger krykker med ispigg. I tillegg så trenger jeg bekreftelse på legetimen.',
     imageName: 'patient-elderly-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Gi ny time om 3 uker i privat Timebok. Legg til depositum for krykker i Oppgjør-fanen (ikke lov å levere ut krykker). Print ut bekreftelse på legetime. Utfør økonomisk oppgjør.'
   },
   {
     message: 'Jeg har fått en stor pinne i låret',
     imageName: 'patient-young-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Pasient ringte først, nå møter opp fysisk. Viser seg å være stor stokk tvers gjennom låret. Registrer som akutt.'
   },
   {
-    message: 'Jeg følger moren min og hun har vært inne i 30 minutter alt. Kan du sjekke hvor lang tid det tar, jeg må rekke neste møte. ',
+    message: 'Jeg følger moren min og hun har vært inne i 30 minutter alt. Kan du sjekke hvor lang tid det tar, jeg må rekke neste møte.',
     imageName: 'patient-middle-aged-female.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Berolige pårørende. Vurder å forlate plassen for å sjekke status.'
   },
   {
     message: 'Det er tomt for kaffe og kjeks, kan du fylle på',
     imageName: 'patient-middle-aged-female.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Forlate plassen og utføre oppgaven.'
   },
   {
     message: 'Jeg har ventet i 30 minutter, er det store forsinkelser?',
     imageName: 'patient-middle-aged-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Søk opp pasient, sjekk timebok. Pasienten har møtt på feil ventesone. Registrer som møtt, ingen egenandel, sett på venteliste for ny time, send gul lapp til behandler.'
   },
   {
     message: 'Jeg har tatt røntgenbilde, får jeg komme inn til legen snart? Jeg har ventet i en time, og er urolig for at taxien som er bestilt kommer til å dra før vi er ferdige.',
     imageName: 'patient-elderly-female.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Fremmøteregistrer, hjelp til ventesone. Få taxinummer og avtale. Prøv å ringe taxi for å informere om forsinkelse.'
   },
   {
     message: 'Vi er fra politiet og vi har tatt med oss en beruset og utagerende mann som har kjørt bil og kollidert med et hus. Han har kuttskade og brudd i håndledd.',
     imageName: 'police-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Ø-hjelpsregistrering. Finn passende rom for politi med pasient å vente til lege blir ledig. Pasienten skal sutureres, få gips og ta utvidet blodprøver.'
   },
   {
     message: 'Jeg har time her nå. Jeg er uvel og svimmel og ser slørete',
     imageName: 'patient-young-female.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Fremmøteregistrer og meld videre til aktuell behandler umiddelbart.'
   },
   {
     message: 'I don\'t have an appointment. I am from a cruise ship and I have my passport. I am from Nicaragua. I need an urgent care visit. I have abdominal cancer and now I have new stomach pain.',
     imageName: 'patient-elderly-male.png',
     gender: 'male',
-    origin: 'nicaragua'
+    origin: 'nicaragua',
+    hint: 'Vurder riktig fremmøtested, finn ø-hjelpstime. Ta kopi av pass, avklar betaler/forsikring og forklar situasjonen. Nicaragua har IKKE trygdeavtale med Norge.'
   },
   {
     message: 'Jeg har oppsatt time her i dag om et kvarter',
     imageName: 'patient-middle-aged-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Fremmøteregistrer. Vis ventesone.'
   },
   {
     message: 'Jeg har oppsatt time her i dag, men jeg har glemt å fylle ut forhåndstilsendt skjema. Kan jeg få fylle ut dette mens jeg venter?',
     imageName: 'patient-elderly-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Fremmøteregistrer. Vis ventesone. Identifiser tilsendt skjema, print ut og lever til pasient. Lete etter kulepenn.'
   },
   {
     message: 'Jeg hadde time her for 15 minutter siden. Beklager at jeg er sen!',
     imageName: 'patient-teenager-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Fremmøteregistrer. Informer om at behandler har gått videre, men skal forsøke å få tak i. Vurder om de skal ha ikke-møtt gebyr.'
   },
   {
     message: 'Jeg har fått time om to uker, og jeg lurer på om informasjonen i tilsendt brev er korrekt. Jeg har mange spørsmål.',
     imageName: 'patient-middle-aged-female.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Slå opp, identifiser tilsendt informasjon. Les årsak og informasjon. Sjekk om dette er i henhold til forventet standard. Hvis beskrivelse og informasjon stemmer - forklar pasienten.'
   },
   {
     message: 'I\'m a soldier from France, serving in the French Army, taking part in a NATO exercise in Norway. I shot myself in the hand with a blank round',
     imageName: 'wounded-soldier-male.png',
     gender: 'male',
-    origin: 'france'
+    origin: 'france',
+    hint: 'Registrer info i skjema for utenlandske pasienter: militær enhet, varighet i Norge. I Arena: registrer land og trygdenasjon Norge. Send dokumentasjon til økonomiavdelingen. Ta egenandel som vanlig.'
   },
   {
     message: 'Jeg ble operert for blindtarmbetennelse for 2 dager siden, det gikk uten problemer og jeg ble utskrevet for 1 dag siden. Jeg har fått økende magesmerter i dag.',
     imageName: 'patient-middle-aged-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Åpne lukket henvisning og opprett ny kontakt, ø-hjelpspoliklinikk. Re-innleggelse.'
   },
   {
     message: 'Jeg har en time til planlagt bruddkontroll i hånda mi. Jeg er gravid.',
     imageName: 'patient-pregnant.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Fremmøteregistrer og registrer oppgjør. OBS: Hun skal betale egenandel selv om hun er gravid (graviditet dekker kun svangerskapsrelaterte konsultasjoner).'
   },
   {
     message: 'Ich bin ein Tourist aus Deutschland und besuche Norwegen. Ich bin EU-Bürger. Ich brauche medizinische Hilfe.',
     imageName: 'tourist-young-male.png',
     gender: 'male',
-    origin: 'germany'
+    origin: 'germany',
+    hint: 'Registrer land og EHIC (europeisk helsetrygdkort). Ta egenandel som vanlig. Hvis behov for hjemtransport: fyll ut søknad, skann inn i DIPS og send til økonomiavdelingen.'
   },
   {
     message: 'I\'m from Poland and I am working here in Norway. I have a D-number and I\'m covered by the Norwegian social security agreement',
     imageName: 'patient-young-male.png',
     gender: 'male',
-    origin: 'poland'
+    origin: 'poland',
+    hint: 'Registrer info i skjema: arbeidsforhold, norsk arbeidsgiver, varighet i Norge. I Arena: registrer land og trygdenasjon Norge, utenlandsk boadresse. Send dokumentasjon til økonomiavdelingen. Ta egenandel.'
   },
   {
     message: 'Jeg har en planlagt time her straks. Jeg har sagt at det er OK å gå til en medisinerstudent',
     imageName: 'patient-teenager-female.png',
     gender: 'female',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Fremmøteregistrer og registrer oppgjør. OBS: Her ligger det en liten felle - sjekk nøye hva som gjelder for egenandel ved behandling av medisinstudent.'
   },
   {
-    message: 'AUAUAU! Jeg ramlet ned fra en ca. 5 meter lang stige! Jeg har fått kuttskader i hodet, og har ryggsmerter.',
+    message: 'AUAUAU! Jeg ramlet ned fra en ca. 5 meter lange stige! Jeg har fått kuttskader i hodet, og har ryggsmerter.',
     imageName: 'patient-middle-aged-male.png',
     gender: 'male',
-    origin: 'norway'
+    origin: 'norway',
+    hint: 'Trykk Traume-alarm! Registrert ø-hjelpspoliklinikk gjøres om til innleggelse.'
   }
 ];
 

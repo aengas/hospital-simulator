@@ -88,5 +88,6 @@ export function generatePatient(): Patient {
         imageName: request.imageName,
         timestamp: Date.now(),
         origin: request.origin,
+        hint: request.hint,
     };
 }

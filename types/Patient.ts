@@ -10,4 +10,5 @@ export type Patient = {
   imageName: string;
   timestamp: number;
   origin: PatientOrigin;
+  hint: string;
 };

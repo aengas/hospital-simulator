@@ -5,4 +5,5 @@ export type PatientRequest = {
   imageName: string;
   gender: 'male' | 'female';
   origin: PatientOrigin;
+  hint: string;
 };
