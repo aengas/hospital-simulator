@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import packageJson from '@/package.json';
 
 export default function Home() {
   return (
@@ -19,6 +20,10 @@ export default function Home() {
               className="block mt-8 text-blue-600 hover:text-blue-800 underline text-sm">
           Admin
         </Link>
+
+        <div className="fixed bottom-4 right-4 text-xs text-blue-400">
+          v{packageJson.version}
+        </div>
     </div>
   );
 }

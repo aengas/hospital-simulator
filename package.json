@@ -1,27 +1,28 @@
 {
   "name": "hospital-simulator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "pnpm version patch --no-git-tag-version",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.0.5",
-    "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "next": "16.0.7",
+    "react": "19.2.1",
+    "react-dom": "19.2.1"
   },
   "devDependencies": {
-    "typescript": "5.7.2",
-    "@types/node": "20.19.21",
-    "@types/react": "19.2.2",
-    "@types/react-dom": "19.2.2",
+    "@eslint/eslintrc": "3.3.1",
     "@tailwindcss/postcss": "4.1.14",
-    "tailwindcss": "4.1.14",
+    "@types/node": "20.19.21",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
     "eslint": "9.37.0",
     "eslint-config-next": "15.5.5",
-    "@eslint/eslintrc": "3.3.1"
+    "tailwindcss": "4.1.14",
+    "typescript": "5.7.2"
   }
 }
