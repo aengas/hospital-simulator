@@ -1,3 +1,4 @@
+import type { PatientOrigin } from './PatientOrigin';
 import type { PatientType } from './PatientType';
 
 export type Patient = {
@@ -8,4 +9,5 @@ export type Patient = {
   message: string;
   imageName: string;
   timestamp: number;
+  origin: PatientOrigin;
 };

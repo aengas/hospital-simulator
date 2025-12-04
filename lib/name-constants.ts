@@ -65,3 +65,83 @@ export const SURNAMES = [
   'Sveen', 'Teigen', 'Thoresen', 'Thune', 'Tvedt', 'Tvedten', 'Ulriksen', 'Vaage', 'Valen', 'Vikse',
   'Vold', 'Wahl', 'Wold', 'Ødegård', 'Østerås', 'Øvrebø', 'Ahmed', 'Andersen', 'Berg', 'Bråten'
 ] as const;
+
+export const POLISH_MALE_FIRST_NAMES = [
+  'Piotr', 'Krzysztof', 'Andrzej', 'Tomasz', 'Paweł', 'Michał', 'Kamil', 'Jan', 'Marcin', 'Łukasz',
+  'Jakub', 'Mateusz', 'Adam', 'Wojciech', 'Marek', 'Grzegorz', 'Jacek', 'Dariusz', 'Rafał', 'Artur',
+  'Damian', 'Sławomir', 'Robert', 'Maciej', 'Sebastian', 'Bartosz', 'Mariusz', 'Zbigniew', 'Jarosław', 'Dawid',
+  'Mirosław', 'Stanisław', 'Kazimierz', 'Ryszard', 'Henryk', 'Bogdan', 'Zdzisław', 'Tadeusz', 'Aleksander', 'Filip'
+] as const;
+
+export const POLISH_FEMALE_FIRST_NAMES = [
+  'Anna', 'Maria', 'Katarzyna', 'Małgorzata', 'Agnieszka', 'Krystyna', 'Barbara', 'Ewa', 'Elżbieta', 'Zofia',
+  'Joanna', 'Magdalena', 'Monika', 'Natalia', 'Karolina', 'Aleksandra', 'Paulina', 'Justyna', 'Beata', 'Dorota',
+  'Iwona', 'Danuta', 'Teresa', 'Halina', 'Renata', 'Alicja', 'Marta', 'Weronika', 'Patrycja', 'Sylwia',
+  'Izabela', 'Aneta', 'Jadwiga', 'Jolanta', 'Grażyna', 'Marianna', 'Urszula', 'Kamila', 'Emilia', 'Julia'
+] as const;
+
+export const POLISH_SURNAMES = [
+  'Nowak', 'Kowalski', 'Wiśniewski', 'Wójcik', 'Kowalczyk', 'Kamiński', 'Lewandowski', 'Zieliński', 'Szymański', 'Woźniak',
+  'Dąbrowski', 'Kozłowski', 'Jankowski', 'Mazur', 'Kwiatkowski', 'Krawczyk', 'Kaczmarek', 'Piotrowski', 'Grabowski', 'Nowakowski',
+  'Pawłowski', 'Michalski', 'Nowicki', 'Adamczyk', 'Dudek', 'Zając', 'Wieczorek', 'Jabłoński', 'Król', 'Majewski',
+  'Olszewski', 'Jaworski', 'Wróbel', 'Malinowski', 'Pawlak', 'Witkowski', 'Walczak', 'Stępień', 'Górski', 'Rutkowski'
+] as const;
+
+export const GERMAN_MALE_FIRST_NAMES = [
+  'Michael', 'Thomas', 'Andreas', 'Peter', 'Wolfgang', 'Klaus', 'Jürgen', 'Dieter', 'Stefan', 'Christian',
+  'Hans', 'Markus', 'Matthias', 'Jörg', 'Frank', 'Uwe', 'Bernd', 'Ralf', 'Torsten', 'Dirk',
+  'Alexander', 'Oliver', 'Martin', 'Tobias', 'Sebastian', 'Daniel', 'Florian', 'Jan', 'Philipp', 'Max',
+  'Felix', 'Leon', 'Lukas', 'Jonas', 'Paul', 'Benjamin', 'Noah', 'David', 'Elias', 'Finn'
+] as const;
+
+export const GERMAN_FEMALE_FIRST_NAMES = [
+  'Sabine', 'Petra', 'Andrea', 'Monika', 'Gabriele', 'Susanne', 'Claudia', 'Martina', 'Angelika', 'Christine',
+  'Birgit', 'Karin', 'Heike', 'Stefanie', 'Ursula', 'Barbara', 'Silke', 'Nicole', 'Katrin', 'Anja',
+  'Anna', 'Julia', 'Katharina', 'Sarah', 'Laura', 'Sophie', 'Marie', 'Emma', 'Hannah', 'Lena',
+  'Lisa', 'Lea', 'Johanna', 'Amelie', 'Emilia', 'Charlotte', 'Mia', 'Clara', 'Sophia', 'Luisa'
+] as const;
+
+export const GERMAN_SURNAMES = [
+  'Müller', 'Schmidt', 'Schneider', 'Fischer', 'Weber', 'Meyer', 'Wagner', 'Becker', 'Schulz', 'Hoffmann',
+  'Schäfer', 'Koch', 'Bauer', 'Richter', 'Klein', 'Wolf', 'Schröder', 'Neumann', 'Schwarz', 'Zimmermann',
+  'Braun', 'Krüger', 'Hofmann', 'Hartmann', 'Lange', 'Schmitt', 'Werner', 'Schmitz', 'Krause', 'Meier',
+  'Lehmann', 'Schmid', 'Schulze', 'Maier', 'Köhler', 'Herrmann', 'König', 'Walter', 'Mayer', 'Huber'
+] as const;
+
+export const NICARAGUAN_MALE_FIRST_NAMES = [
+  'José', 'Carlos', 'Juan', 'Luis', 'Miguel', 'Francisco', 'Manuel', 'Pedro', 'Antonio', 'Jesús',
+  'Rafael', 'Fernando', 'Roberto', 'Jorge', 'Alberto', 'Daniel', 'Ricardo', 'Eduardo', 'Ramón', 'Sergio',
+  'Enrique', 'Alejandro', 'Gustavo', 'Raúl', 'Óscar', 'Mario', 'Víctor', 'César', 'Héctor', 'Diego'
+] as const;
+
+export const NICARAGUAN_FEMALE_FIRST_NAMES = [
+  'María', 'Ana', 'Carmen', 'Rosa', 'Juana', 'Teresa', 'Isabel', 'Luisa', 'Elena', 'Gloria',
+  'Francisca', 'Marta', 'Patricia', 'Laura', 'Beatriz', 'Silvia', 'Claudia', 'Sandra', 'Monica', 'Adriana',
+  'Carolina', 'Gabriela', 'Margarita', 'Sonia', 'Yolanda', 'Cristina', 'Lorena', 'Lidia', 'Lucia', 'Veronica'
+] as const;
+
+export const NICARAGUAN_SURNAMES = [
+  'García', 'Rodríguez', 'González', 'Hernández', 'López', 'Martínez', 'Pérez', 'Sánchez', 'Ramírez', 'Torres',
+  'Flores', 'Rivera', 'Gómez', 'Díaz', 'Morales', 'Cruz', 'Reyes', 'Ortiz', 'Gutiérrez', 'Mendoza',
+  'Castillo', 'Ruiz', 'Vargas', 'Ramos', 'Jiménez', 'Álvarez', 'Romero', 'Fernández', 'Vega', 'Medina',
+  'Castro', 'Rojas', 'Silva', 'Méndez', 'Aguilar', 'Navarro', 'Molina', 'Moreno', 'Herrera', 'Campos'
+] as const;
+
+export const FRENCH_MALE_FIRST_NAMES = [
+  'Jean', 'Pierre', 'Michel', 'André', 'Philippe', 'Alain', 'Jacques', 'François', 'Nicolas', 'Laurent',
+  'Claude', 'Christian', 'Bernard', 'Patrick', 'Daniel', 'Olivier', 'Éric', 'Stéphane', 'Pascal', 'Christophe',
+  'Julien', 'Thomas', 'Alexandre', 'Antoine', 'Maxime', 'Hugo', 'Louis', 'Lucas', 'Gabriel', 'Mathis'
+] as const;
+
+export const FRENCH_FEMALE_FIRST_NAMES = [
+  'Marie', 'Nathalie', 'Isabelle', 'Sylvie', 'Catherine', 'Françoise', 'Valérie', 'Christine', 'Monique', 'Sophie',
+  'Martine', 'Nicole', 'Sandrine', 'Stéphanie', 'Céline', 'Julie', 'Camille', 'Emma', 'Léa', 'Manon',
+  'Chloé', 'Sarah', 'Laura', 'Louise', 'Clara', 'Élise', 'Charlotte', 'Zoé', 'Amélie', 'Mathilde'
+] as const;
+
+export const FRENCH_SURNAMES = [
+  'Martin', 'Bernard', 'Dubois', 'Thomas', 'Robert', 'Richard', 'Petit', 'Durand', 'Leroy', 'Moreau',
+  'Simon', 'Laurent', 'Lefebvre', 'Michel', 'Garcia', 'David', 'Bertrand', 'Roux', 'Vincent', 'Fournier',
+  'Morel', 'Girard', 'André', 'Lefèvre', 'Mercier', 'Dupont', 'Lambert', 'Bonnet', 'François', 'Martinez',
+  'Legrand', 'Garnier', 'Faure', 'Rousseau', 'Blanc', 'Guerin', 'Muller', 'Henry', 'Roussel', 'Nicolas'
+] as const;

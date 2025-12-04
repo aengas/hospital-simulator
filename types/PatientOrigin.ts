@@ -1,0 +1,1 @@
+export type PatientOrigin = 'norway' | 'poland' | 'germany' | 'nicaragua' | 'france';
