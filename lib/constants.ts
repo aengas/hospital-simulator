@@ -74,7 +74,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
   },
   {
     message: 'Vi er fra politiet og vi har tatt med oss en beruset og utagerende mann som har kjørt bil og kollidert med et hus. Han har kuttskade og brudd i håndledd.',
-    imageName: 'patient-middle-aged-male.png',
+    imageName: 'police-male.png',
     gender: 'male'
   },
   {
@@ -89,7 +89,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
   },
   {
     message: 'Jeg har time i morgen tidlig, men den må flyttes fordi det er Luciafeiring i barnehagen. Kan jeg få en time senere på dagen.',
-    imageName: 'patient-young-female.png',
+    imageName: 'telephone-middle-aged-female.png',
     gender: 'female'
   },
   {
