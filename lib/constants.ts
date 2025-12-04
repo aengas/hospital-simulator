@@ -1,4 +1,5 @@
 import type { GameConfig } from "@/types/GameConfig";
+import type { PhoneCallData } from "@/types/PhoneCallData";
 import type { PatientRequest } from "@/types/PatientRequest";
 import type { PatientType } from "@/types/PatientType";
 
@@ -34,12 +35,6 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     origin: 'norway'
   },
   {
-    message: 'Jeg er så deprimert at jeg kan ikke komme til timen i dag',
-    imageName: 'telephone-young-female.png',
-    gender: 'female',
-    origin: 'norway'
-  },
-  {
     message: 'Kollegaen min jobber som elektriker og har fått 50mA strøm i seg. Han har brannskade på begge håndflatene sine!.',
     imageName: 'electrician-male.png',
     gender: 'male',
@@ -52,7 +47,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     origin: 'norway'
   },
   {
-    message: 'Jeg har fått en flis i låret',
+    message: 'Jeg har fått en stor pinne i låret',
     imageName: 'patient-young-male.png',
     gender: 'male',
     origin: 'norway'
@@ -98,12 +93,6 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'patient-elderly-male.png',
     gender: 'male',
     origin: 'nicaragua'
-  },
-  {
-    message: 'Jeg har time i morgen tidlig, men den må flyttes fordi det er Luciafeiring i barnehagen. Kan jeg få en time senere på dagen.',
-    imageName: 'telephone-middle-aged-female.png',
-    gender: 'female',
-    origin: 'norway'
   },
   {
     message: 'Jeg har oppsatt time her i dag om et kvarter',
@@ -178,3 +167,37 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     origin: 'norway'
   }
 ];
+
+export const PHONE_CALL_TEMPLATES: readonly PhoneCallData[] = [
+  {
+    callerName: 'Pasient - Trine Amundsen',
+    message: 'Jeg har time i morgen tidlig, men den må flyttes fordi det er Luciafeiring i barnehagen. Kan jeg få en time senere på dagen.',
+  },
+  {
+    callerName: 'Pasient - Kari Hansen',
+    message: 'Jeg er så deprimert at jeg kan ikke komme til timen i dag.',
+  },
+  {
+    callerName: 'Ambulanse',
+    message: 'Vi kommer med en pasient om 5 minutter med bruddskade.',
+  },
+  {
+    callerName: 'Pasient - Arne Arntsen',
+    message: 'Jeg må få utsettelse på betaling av faktura.',
+  },
+  {
+    callerName: 'Pasient - Kåre Hansen',
+    message: 'Jeg har fått en flis i låret',
+  },
+  {
+    callerName: 'Apotek',
+    message: 'Vi har et spørsmål om en resept fra dere. Kan dere sjekke dosering?',
+  },
+  {
+    callerName: 'Radiologi',
+    message: 'Røntgenbildene er klare for pasient Jensen. Kan dere hente dem?',
+  },
+];
+
+export const MIN_CALL_INTERVAL = 5000;
+export const MAX_CALL_INTERVAL = 12000;

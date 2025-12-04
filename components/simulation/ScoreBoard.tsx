@@ -31,7 +31,7 @@ export function ScoreBoard({ gameState, queueLength }: ScoreBoardProps) {
                 
                 <div>
                     <p className="text-sm text-green-700">Vurdering</p>
-                    <p className="text-2xl font-semibold text-indigo-600">{rating}</p>
+                    <p className="text-lg font-semibold text-indigo-600">{rating}</p>
                 </div>
             </div>
         </div>

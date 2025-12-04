@@ -24,3 +24,68 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes ring {
+  0%, 100% { 
+    transform: rotate(0deg) scale(1);
+  }
+  10%, 30%, 50%, 70%, 90% { 
+    transform: rotate(-15deg) scale(1.1);
+  }
+  20%, 40%, 60%, 80% { 
+    transform: rotate(15deg) scale(1.1);
+  }
+}
+
+@keyframes ring-widget {
+  0%, 100% { 
+    transform: translateX(0) scale(1);
+  }
+  25% { 
+    transform: translateX(-3px) scale(1.02);
+  }
+  75% { 
+    transform: translateX(3px) scale(1.02);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-ring {
+  animation: ring 0.5s ease-in-out infinite;
+}
+
+.animate-ring-widget {
+  animation: ring-widget 0.3s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 1s ease-in-out infinite;
+}

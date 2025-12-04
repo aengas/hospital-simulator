@@ -1,14 +1,15 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useGameState } from '@/hooks/useGameState';
+import { usePatientQueue } from '@/hooks/usePatientQueue';
+import { usePhoneCalls } from '@/hooks/usePhoneCalls';
 import { calculateScore } from '@/lib/score-calculator';
-import Link from 'next/link';
 import { PatientAvatar } from '@/components/simulation/PatientAvatar';
 import { PatientRequest } from '@/components/simulation/PatientRequest';
-import { ScoreBoard } from '@/components/simulation/ScoreBoard';
 import { QueueDisplay } from '@/components/simulation/QueueDisplay';
-import { useGameState } from "@/hooks/useGameState";
-import { useEffect } from 'react';
-import { usePatientQueue } from "@/hooks/usePatientQueue";
+import { ScoreBoard } from '@/components/simulation/ScoreBoard';
+import { PhoneWidget } from '@/components/simulation/PhoneWidget';
 
 export default function SimuleringPage() {
     const { 
@@ -26,6 +27,14 @@ export default function SimuleringPage() {
       removeCurrentPatient,
       clearQueue
     } = usePatientQueue(gameState.isPlaying);
+
+    const {
+      isRinging,
+      isOnCall,
+      currentCall,
+      answerCall,
+      hangUpCall
+    } = usePhoneCalls(gameState.isPlaying);
 
     useEffect(() => {
       if (!gameState.isPlaying) {
@@ -55,7 +64,7 @@ export default function SimuleringPage() {
       updateTimeElapsed
     ])
 
-    function handlePatientAction() {
+    function handlePatientAction(): void {
        incrementPatientsHandled();
        removeCurrentPatient();
     }
@@ -80,28 +89,33 @@ export default function SimuleringPage() {
                   </p>
 
                   {gameState.patientsHandled > 0 && (
-                      <div className="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto">
-                        <p className="text-4xl font-bold text-green-700 mb-2">
-                          {Math.round(gameState.score)} poeng
-                        </p>
-                        <p className="text-green-800">
-                          Du håndterte {gameState.patientsHandled} pasienter
-                        </p>
-                      </div>
+                    <div className="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto">
+                      <p className="text-4xl font-bold text-green-700 mb-2">
+                        {Math.round(gameState.score)} poeng
+                      </p>
+                      <p className="text-green-800">
+                        Du håndterte {gameState.patientsHandled} pasienter
+                      </p>
+                    </div>
                   )}
 
-                  <button className="bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-8 rounded-lg text-xl transition-all shadow-xl hover:shadow-2xl border-2 border-green-900"
+                  <div className="bg-white rounded-lg shadow-md p-6 max-w-md">
+                      <h2 className="text-xl font-semibold text-green-800 mb-3">Spilleregler</h2>
+                      <ul className="text-left text-green-700 space-y-2">
+                          <li>• Håndter pasienter så raskt som mulig</li>
+                          <li>• Hold køen kort for å maksimere poengsummen</li>
+                          <li>• Besvar telefonsamtaler når de ringer</li>
+                          <li>• Multitask for å få høyest poengsum!</li>
+                      </ul>
+                  </div>
+
+                  <button onClick={handleStartGame}
+                          className="bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-8 rounded-lg text-xl transition-all shadow-xl hover:shadow-2xl border-2 border-green-900"
                           style={{
                             boxShadow: '0 10px 25px rgba(0, 50, 0, 0.4), 0 6px 12px rgba(0, 50, 0, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.2)'
-                          }}
-                          onClick={handleStartGame}>
-                        {gameState.patientsHandled > 0 ? 'Spill igjen' : 'Start spillet'}
+                          }}>
+                      {gameState.patientsHandled > 0 ? 'Spill igjen' : 'Start spillet'}
                   </button>
-
-                  <Link href="/"
-                        className="block text-green-700 hover:text-green-900 underline font-semibold">
-                    Tilbake til forsiden
-                  </Link>
                 </div>
             </div>
         );
@@ -114,6 +128,7 @@ export default function SimuleringPage() {
             <div className="lg:col-span-2">
               <h1 className="text-3xl font-bold text-green-900">DIPS quest</h1>
             </div>
+            
             <div className="flex justify-end">
               <button onClick={handleStopGame}
                   className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors shadow-lg border-2 border-red-800">
@@ -153,6 +168,15 @@ export default function SimuleringPage() {
             <div className="space-y-4">
               <ScoreBoard gameState={gameState}
                           queueLength={queueState.queueLength} />
+              
+              <PhoneWidget
+                isRinging={isRinging}
+                isOnCall={isOnCall}
+                callerName={currentCall?.callerName ?? null}
+                message={currentCall?.message ?? null}
+                onAnswer={answerCall}
+                onHangUp={hangUpCall}
+              />
             </div>
           </div>
         </div>
