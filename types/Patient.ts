@@ -6,5 +6,6 @@ export type Patient = {
   gender: 'male' | 'female';
   type: PatientType;
   message: string;
+  imageName: string;
   timestamp: number;
 };

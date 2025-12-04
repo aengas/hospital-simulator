@@ -4,6 +4,7 @@ import type { PatientType } from '@/types/PatientType';
 type PatientAvatarProps = {
   patientType: PatientType;
   name: string;
+  imageName?: string;
   size?: 'small' | 'medium' | 'large';
 };
 
@@ -27,7 +28,10 @@ const SIZE_CONFIGS: Record<string, SizeConfig> = {
   },
 };
 
-function buildImagePath(patientType: PatientType): string {
+function buildImagePath(patientType: PatientType, customImageName?: string): string {
+  if(customImageName) {
+    return `/characters/patients/${customImageName}`;
+  }
   return `/characters/patients/patient-${patientType}.png`;
 }
 
@@ -42,10 +46,11 @@ function shouldShowName(size: string): boolean {
 export function PatientAvatar({ 
   patientType, 
   name, 
+  imageName,
   size = 'large' 
 }: PatientAvatarProps) {
   const config = SIZE_CONFIGS[size];
-  const imagePath = buildImagePath(patientType);
+  const imagePath = buildImagePath(patientType, imageName);
   const altText = buildAltText(name);
   const showName = shouldShowName(size);
 

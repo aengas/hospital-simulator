@@ -7,19 +7,14 @@ function getRandomElement<T>(array: readonly T[]): T {
   return array[Math.floor(Math.random() * array.length)];
 }
 
-function generatePatientNameAndGender(): { name: string; gender: 'male' | 'female' } {
-  const gender: 'male' | 'female' = Math.random() > 0.5 ? 'male' : 'female';
+function generatePatientNameForGender(gender: 'male' | 'female'): string {
+  const firstName = gender === 'male' 
+  ? getRandomElement(MALE_FIRST_NAMES) 
+  : getRandomElement(FEMALE_FIRST_NAMES);
 
-   const firstName = gender === 'male' 
-    ? getRandomElement(MALE_FIRST_NAMES) 
-    : getRandomElement(FEMALE_FIRST_NAMES);
+  const surname = getRandomElement(SURNAMES);
 
-    const surname = getRandomElement(SURNAMES);
-
-    return {
-    name: `${firstName} ${surname}`,
-    gender
-  };
+  return `${firstName} ${surname}`;
 }
 
 function generatePatientTypeForGender(gender: 'male' | 'female'): PatientType {
@@ -27,21 +22,18 @@ function generatePatientTypeForGender(gender: 'male' | 'female'): PatientType {
   return getRandomElement(types);
 }
 
-function generateRandomMessage(): string {
-    return getRandomElement(REQUEST_TEMPLATES);
-}
-
 export function generatePatient(): Patient {
-    const message = generateRandomMessage();
-    const { name, gender } = generatePatientNameAndGender();
-    const type = generatePatientTypeForGender(gender);
+    const request = getRandomElement(REQUEST_TEMPLATES);
+    const name = generatePatientNameForGender(request.gender);
+    const type = generatePatientTypeForGender(request.gender);
 
     return {
         id: crypto.randomUUID(),
         name,
-        gender,
+        gender: request.gender,
         type,
-        message,
+        message: request.message,
+        imageName: request.imageName,
         timestamp: Date.now(),
     };
 }

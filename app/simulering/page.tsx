@@ -121,6 +121,7 @@ export default function SimuleringPage() {
                 <div className="bg-gradient-to-br from-white to-gray-50 rounded-lg shadow-xl p-8">
                   <PatientAvatar patientType={queueState.currentPatient.type}
                                  name={queueState.currentPatient.name}
+                                 imageName={queueState.currentPatient.imageName}
                                  size="large"/>
                   
                   <div className="mt-8">
