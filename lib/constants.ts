@@ -113,7 +113,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     gender: 'female'
   },
   {
-    message: 'I\'m a soldier from France, serving in the French Army, taking part in a NATO exercise in Norway. I have a D-number. I shot myself in the hand with a blank round',
+    message: 'I\'m a soldier from France, serving in the French Army, taking part in a NATO exercise in Norway. I shot myself in the hand with a blank round',
     imageName: 'wounded-soldier-male.png',
     gender: 'male'
   },

@@ -67,7 +67,7 @@ export function PatientAvatar({
         />
       </div>
       {showName && (
-        <p className="mt-4 text-xl font-semibold text-gray-800">
+        <p className="mt-4 text-xl font-semibold text-green-900">
           {name}
         </p>
       )}

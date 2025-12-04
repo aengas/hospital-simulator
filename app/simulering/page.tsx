@@ -72,31 +72,34 @@ export default function SimuleringPage() {
 
     if(!gameState.isPlaying) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 p-8">
+            <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-green-100 to-green-200 p-8">
                 <div className="text-center space-y-6">
-                  <h1 className="text-4xl font-bold text-gray-800">Arena under press</h1>
-                  <p className="text-lg text-gray-600 max-w-md">
+                  <h1 className="text-4xl font-bold text-green-900">DIPS quest</h1>
+                  <p className="text-lg text-green-800 max-w-md">
                       Håndter pasienter effektivt, hold køen kort, og få høyest mulig poengsum!
                   </p>
 
                   {gameState.patientsHandled > 0 && (
                       <div className="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto">
-                        <p className="text-4xl font-bold text-blue-600 mb-2">
+                        <p className="text-4xl font-bold text-green-700 mb-2">
                           {Math.round(gameState.score)} poeng
                         </p>
-                        <p className="text-gray-600">
+                        <p className="text-green-800">
                           Du håndterte {gameState.patientsHandled} pasienter
                         </p>
                       </div>
                   )}
 
-                  <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg text-xl transition-colors"
+                  <button className="bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-8 rounded-lg text-xl transition-all shadow-xl hover:shadow-2xl border-2 border-green-900"
+                          style={{
+                            boxShadow: '0 10px 25px rgba(0, 50, 0, 0.4), 0 6px 12px rgba(0, 50, 0, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.2)'
+                          }}
                           onClick={handleStartGame}>
                         {gameState.patientsHandled > 0 ? 'Spill igjen' : 'Start spillet'}
                   </button>
 
                   <Link href="/"
-                        className="block text-blue-600 hover:text-blue-800 underline">
+                        className="block text-green-700 hover:text-green-900 underline font-semibold">
                     Tilbake til forsiden
                   </Link>
                 </div>
@@ -105,45 +108,49 @@ export default function SimuleringPage() {
     }
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 p-8">
+      <div className="min-h-screen bg-gradient-to-br from-green-100 to-green-200 p-8">
         <div className="max-w-6xl mx-auto">
-          <div className="flex justify-between items-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">Arena under press</h1>
-            <button onClick={handleStopGame}
-                    className="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
-                Avslutt
-            </button>
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-8">
+            <div className="lg:col-span-2">
+              <h1 className="text-3xl font-bold text-green-900">DIPS quest</h1>
+            </div>
+            <div className="flex justify-end">
+              <button onClick={handleStopGame}
+                  className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors shadow-lg border-2 border-red-800">
+                  Avslutt
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             <div className="lg:col-span-2 space-y-6">
               {queueState.currentPatient ? (
-                <div className="bg-gradient-to-br from-white to-gray-50 rounded-lg shadow-xl p-8">
+                <div className="bg-gradient-to-br from-white to-green-50 rounded-lg shadow-xl p-8 border-2 border-green-200">
                   <PatientAvatar patientType={queueState.currentPatient.type}
                                  name={queueState.currentPatient.name}
                                  imageName={queueState.currentPatient.imageName}
                                  size="large"/>
                   
-                  <div className="mt-8">
+                  <div className="mt-8 flex justify-center">
                     <PatientRequest patient={queueState.currentPatient}
                                     onAction={handlePatientAction} />
                   </div>
                 </div>
               ) : (
-                <div className="bg-white rounded-lg shadow-lg p-8 text-center text-gray-500">
+                <div className="bg-white rounded-lg shadow-lg p-8 text-center text-green-700 border-2 border-green-200">
                   Venter på neste pasient...
                 </div>
               )}
 
-              <div className="bg-white rounded-lg shadow-lg p-6">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">
+              <div className="bg-white rounded-lg shadow-lg p-6 border-2 border-green-200">
+                <h2 className="text-xl font-bold text-green-900 mb-4">
                   Ventende pasienter ({queueState.queueLength})
                 </h2>
                 <QueueDisplay patients={queueState.waitingPatients}/>
               </div>
             </div>
 
-            <div>
+            <div className="space-y-4">
               <ScoreBoard gameState={gameState}
                           queueLength={queueState.queueLength} />
             </div>
