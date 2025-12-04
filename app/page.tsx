@@ -10,7 +10,7 @@ type PatientCount = 10 | 20 | 40;
 type DepartmentType = 'somatikk' | 'psykisk-helsevern';
 
 export default function Home() {
-  const [selectedRoles, setSelectedRoles] = useState<Set<Role>>(new Set(['sekretaer-akuttmottak']));
+  const [selectedRoles, setSelectedRoles] = useState<Set<Role>>(new Set(['sekretaer-akuttmottak', 'sekretaer-poliklinikk' ]));
   const [difficulty, setDifficulty] = useState<Difficulty>('superbruker');
   const [patientCount, setPatientCount] = useState<PatientCount>(10);
   const [selectedDepartmentType, setSelectedDepartmentType] = useState<Set<DepartmentType>>(new Set(['somatikk']));

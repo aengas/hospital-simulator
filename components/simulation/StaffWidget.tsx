@@ -1,0 +1,97 @@
+'use client';
+
+import type { StaffInterruption } from '@/types/StaffInterruption';
+
+type StaffWidgetProps = {
+  isApproaching: boolean;
+  isTalking: boolean;
+  interruption: StaffInterruption | null;
+  onAcknowledge: () => void;
+  onDismiss: () => void;
+};
+
+function getRoleDisplayName(role: string): string {
+  const roleMap: Record<string, string> = {
+    doctor: 'Lege',
+    nurse: 'Sykepleier',
+    receptionist: 'Sekretær',
+    manager: 'Avdelingsleder',
+  };
+  return roleMap[role] || role;
+}
+
+function getRoleEmoji(role: string): string {
+  const emojiMap: Record<string, string> = {
+    doctor: '👩‍⚕️',
+    nurse: '👩‍⚕️',
+    receptionist: '💼',
+    manager: '👔',
+  };
+  return emojiMap[role] || '👤';
+}
+
+export function StaffWidget({ 
+  isApproaching, 
+  isTalking, 
+  interruption, 
+  onAcknowledge, 
+  onDismiss 
+}: StaffWidgetProps) {
+  if (isTalking && interruption) {
+    return (
+      <div className="bg-white rounded-lg shadow-xl p-6 border-4 border-blue-600">
+        <div className="text-center mb-4">
+          <div className="text-5xl mb-3">{getRoleEmoji(interruption.role)}</div>
+          <h3 className="text-lg font-bold text-blue-900 mb-1">
+            {interruption.staffName}
+          </h3>
+          <p className="text-sm font-semibold text-gray-600">
+            {getRoleDisplayName(interruption.role)}
+          </p>
+        </div>
+        
+        <div className="bg-gray-100 rounded-lg p-3 mb-4 max-h-48 overflow-y-auto">
+          <p className="text-sm text-gray-800">{interruption.message}</p>
+        </div>
+
+        <button
+          onClick={onDismiss}
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl border-2 border-blue-800"
+        >
+          OK, jeg fikser det
+        </button>
+      </div>
+    );
+  }
+
+  if (isApproaching && interruption) {
+    return (
+      <div className="bg-white rounded-lg shadow-xl p-6 border-4 border-orange-500 animate-ring-widget">
+        <div className="text-center">
+          <div className="text-6xl mb-3 animate-bounce-slow">
+            {getRoleEmoji(interruption.role)}
+          </div>
+          
+          <h3 className="text-xl font-bold text-blue-900 mb-2 animate-pulse">
+            {interruption.staffName} kommer!
+          </h3>
+           
+          <button
+            onClick={onAcknowledge}
+            className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl border-2 border-orange-800 animate-bounce-slow"
+          >
+            Hør på
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white rounded-lg shadow-lg p-6 border-2 border-gray-300 opacity-60">
+      <div className="text-center">
+        <div className="text-5xl mb-3">👤</div>
+      </div>
+    </div>
+  );
+}

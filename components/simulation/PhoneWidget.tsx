@@ -67,7 +67,6 @@ export function PhoneWidget({
     <div className="bg-white rounded-lg shadow-lg p-6 border-2 border-gray-300 opacity-60">
       <div className="text-center">
         <div className="text-5xl mb-3">☎️</div>
-        <p className="text-sm text-gray-500">Det er ingen som ringer</p>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import type { GameConfig } from "@/types/GameConfig";
 import type { PhoneCallData } from "@/types/PhoneCallData";
 import type { PatientRequest } from "@/types/PatientRequest";
 import type { PatientType } from "@/types/PatientType";
+import type { StaffInterruption } from "@/types/StaffInterruption";
 
 export const GAME_CONFIG: GameConfig = {
   patientSpawnInterval: 3000,
@@ -125,12 +126,6 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     origin: 'france'
   },
   {
-    message: 'Kan du hjelpe meg å finne en pasient i DIPS?',
-    imageName: 'doctor-young-female.png',
-    gender: 'female',
-    origin: 'norway'
-  },
-  {
     message: 'Jeg ble operert for blindtarmbetennelse for 2 dager siden, det gikk uten problemer og jeg ble utskrevet for 1 dag siden. Jeg har fått økende magesmerter i dag.',
     imageName: 'patient-middle-aged-male.png',
     gender: 'male',
@@ -187,7 +182,7 @@ export const PHONE_CALL_TEMPLATES: readonly PhoneCallData[] = [
   },
   {
     callerName: 'Pasient - Kåre Hansen',
-    message: 'Jeg har fått en flis i låret',
+    message: 'Jeg har fått en flis i låret og må komme for å få behandling.',
   },
   {
     callerName: 'Apotek',
@@ -199,5 +194,60 @@ export const PHONE_CALL_TEMPLATES: readonly PhoneCallData[] = [
   },
 ];
 
+export const STAFF_INTERRUPTION_TEMPLATES: readonly StaffInterruption[] = [
+  {
+    staffName: 'Dr. Olsen',
+    role: 'doctor',
+    message: 'Kan du hjelpe meg å finne pasienten i DIPS? Jeg finner ikke journalen.'
+  },
+  {
+    staffName: 'Dr. Kristensen',
+    role: 'doctor',
+    message: 'Jeg må gå tidlig i dag på grunn av familieforpliktelser. Kan du ombooke mine to siste pasienter?'
+  },
+  {
+    staffName: 'Sykepleier Berg',
+    role: 'nurse',
+    message: 'Kan du sette opp pasient Per Persen til ny time neste uke? Den må være før tolv slik at han når båten tilbake.'
+  },
+  {
+    staffName: 'Dr. Hansen',
+    role: 'doctor',
+    message: 'Jeg trenger hjelp til å bestille time til MR for en pasient. Systemet har hengt seg.'
+  },
+  {
+    staffName: 'Sykepleier Larsen',
+    role: 'nurse',
+    message: 'Kan du skrive ut en resept for pasient som venter? Legen er opptatt.'
+  },
+  {
+    staffName: 'Avdelingsleder Nilsen',
+    role: 'manager',
+    message: 'Vi trenger en rapport over dagens tall til ledermøtet. Kan du hente det fra systemet?'
+  },
+  {
+    staffName: 'Dr. Johansen',
+    role: 'doctor',
+    message: 'Har vi fått svar på blodprøvene for pasient Vik? De skulle kommet i går.'
+  },
+  {
+    staffName: 'Sykepleier Svendsen',
+    role: 'nurse',
+    message: 'Pasienten i venterommet spør hvor lenge det tar. Han har ventet i 45 minutter.'
+  },
+  {
+    staffName: 'Dr. Moen',
+    role: 'doctor',
+    message: 'Kan du finne telefonnummeret til pasient Olsen? Jeg må gi beskjed om prøvesvarene.'
+  },
+  {
+    staffName: 'Sekretær Haugen',
+    role: 'receptionist',
+    message: 'Kan du ta over en stund? Jeg må ta en rask pause.',
+  }
+];
+
 export const MIN_CALL_INTERVAL = 5000;
 export const MAX_CALL_INTERVAL = 12000;
+export const MIN_STAFF_INTERVAL = 5000;
+export const MAX_STAFF_INTERVAL = 12000;

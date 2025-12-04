@@ -4,12 +4,14 @@ import { useEffect } from 'react';
 import { useGameState } from '@/hooks/useGameState';
 import { usePatientQueue } from '@/hooks/usePatientQueue';
 import { usePhoneCalls } from '@/hooks/usePhoneCalls';
+import { useStaffInterruptions } from '@/hooks/useStaffInterruptions';
 import { calculateScore } from '@/lib/score-calculator';
 import { PatientAvatar } from '@/components/simulation/PatientAvatar';
 import { PatientRequest } from '@/components/simulation/PatientRequest';
 import { QueueDisplay } from '@/components/simulation/QueueDisplay';
 import { ScoreBoard } from '@/components/simulation/ScoreBoard';
 import { PhoneWidget } from '@/components/simulation/PhoneWidget';
+import { StaffWidget } from '@/components/simulation/StaffWidget';
 
 export default function SimuleringPage() {
     const { 
@@ -35,6 +37,14 @@ export default function SimuleringPage() {
       answerCall,
       hangUpCall
     } = usePhoneCalls(gameState.isPlaying);
+
+    const {
+      isApproaching,
+      isTalking,
+      currentInterruption,
+      acknowledgeStaff,
+      dismissStaff
+    } = useStaffInterruptions(gameState.isPlaying);
 
     useEffect(() => {
       if (!gameState.isPlaying) {
@@ -105,6 +115,7 @@ export default function SimuleringPage() {
                           <li>• Håndter pasienter så raskt som mulig</li>
                           <li>• Hold køen kort for å maksimere poengsummen</li>
                           <li>• Besvar telefonsamtaler når de ringer</li>
+                          <li>• Håndter avbrytelser fra personale</li>
                           <li>• Multitask for å få høyest poengsum!</li>
                       </ul>
                   </div>
@@ -176,6 +187,14 @@ export default function SimuleringPage() {
                 message={currentCall?.message ?? null}
                 onAnswer={answerCall}
                 onHangUp={hangUpCall}
+              />
+
+              <StaffWidget
+                isApproaching={isApproaching}
+                isTalking={isTalking}
+                interruption={currentInterruption}
+                onAcknowledge={acknowledgeStaff}
+                onDismiss={dismissStaff}
               />
             </div>
           </div>
