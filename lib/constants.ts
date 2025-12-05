@@ -146,7 +146,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'patient-middle-aged-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Åpne lukket henvisning og opprett ny kontakt, ø-hjelpspoliklinikk. Re-innleggelse.'
+    hint: 'Start ø-hjelp og knytt ø-hjelpen til riktig henvisning og gjenåpne dersom nødvendig.'
   },
   {
     message: 'Jeg har en time til planlagt bruddkontroll i hånda mi. Jeg er gravid.',
