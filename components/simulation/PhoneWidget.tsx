@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type PhoneWidgetProps = {
   isRinging: boolean;
@@ -22,6 +22,20 @@ export function PhoneWidget({
   onHangUp 
 }: PhoneWidgetProps) {
   const [showHint, setShowHint] = useState(false);
+  const [ringingSeconds, setRingingSeconds] = useState(0);
+
+  useEffect(() => {
+    if(!isRinging) {
+      setRingingSeconds(0);
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setRingingSeconds(prev => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isRinging])
 
   if (isOnCall && callerName && message) {
     return (
@@ -69,6 +83,10 @@ export function PhoneWidget({
     return (
       <div className="bg-white rounded-lg shadow-xl p-6 border-4 border-yellow-500 animate-ring-widget">
         <div className="text-center">
+          <p className="text-sm text-gray-400 mb-3">
+            Telefonen har ringt i {ringingSeconds} {ringingSeconds === 1 ? 'sekund' : 'sekunder' }
+          </p>
+
           <div className="text-6xl mb-3 animate-ring">
             ☎️
           </div>
@@ -76,7 +94,7 @@ export function PhoneWidget({
           <h3 className="text-xl font-bold text-green-900 mb-2 animate-pulse">
             Noen ringer!!
           </h3>
-            
+  
           <button
             onClick={onAnswer}
             className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl border-2 border-green-800 animate-bounce-slow"
