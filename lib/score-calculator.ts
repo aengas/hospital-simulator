@@ -3,13 +3,18 @@ import { GAME_CONFIG } from "./constants";
 export function calculateScore(
     patientsHandled: number,
     queueLength: number,
-    timeElapsed: number
+    timeElapsed: number,
+    nicePressed: boolean,
+    slowBreathingPressed: boolean
 ): number {
     const baseScore = patientsHandled * GAME_CONFIG.pointsPerPatient;
     const queuePenalty = queueLength * GAME_CONFIG.penaltyPerWaitingPatient;
     const timeBonus = Math.max(0, 1000 - timeElapsed / 10);
 
-    return Math.max(0, baseScore - queuePenalty + timeBonus);
+    const niceBonus = nicePressed ? 1000 : 0;
+    const slowBreathingBonus = slowBreathingPressed ? 1000 : 0;
+
+    return Math.max(0, baseScore - queuePenalty + timeBonus + niceBonus + slowBreathingBonus);
 }
 
 export function getPerformanceRating(score: number): string {

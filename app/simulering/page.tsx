@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useGameState } from '@/hooks/useGameState';
 import { usePatientQueue } from '@/hooks/usePatientQueue';
 import { usePhoneCalls } from '@/hooks/usePhoneCalls';
@@ -14,6 +14,9 @@ import { PhoneWidget } from '@/components/simulation/PhoneWidget';
 import { StaffWidget } from '@/components/simulation/StaffWidget';
 
 export default function SimuleringPage() {
+    const [nicePressed, setNicePressed] = useState(false)
+    const [slowBreathingPressed, setSlowBreathingPressed] = useState(false);
+
     const { 
         gameState,
         incrementPatientsHandled,
@@ -59,7 +62,9 @@ export default function SimuleringPage() {
         const newScore = calculateScore(
           gameState.patientsHandled,
           queueState.queueLength,
-          elapsed
+          elapsed,
+          nicePressed,
+          slowBreathingPressed
         );
 
         updateScore(newScore);
@@ -87,6 +92,14 @@ export default function SimuleringPage() {
 
     function handleStopGame(): void {
         stopGame();
+    }
+
+    function slowBreathingButtonToggle(): void {
+        setSlowBreathingPressed(prevState => !prevState);
+    }
+
+    function niceButtonToggle(): void {
+       setNicePressed(prevState => !prevState);
     }
 
     if(!gameState.isPlaying) {
@@ -141,8 +154,18 @@ export default function SimuleringPage() {
             </div>
             
             <div className="flex justify-end">
+              <button onClick={slowBreathingButtonToggle} 
+                      className={`whitespace-nowrap ${slowBreathingPressed ? 'bg-green-600 hover:bg-green-700 border-green-800' : 'bg-yellow-600 hover:bg-yellow-700 border-yellow-800'} text-white text-xs font-bold py-3 px-4 mr-3 rounded-lg transition-all shadow-lg hover:shadow-xl border-2`}>
+                        Senk skuldrene og pust rolig
+              </button>
+
+              <button onClick={niceButtonToggle} 
+                      className={`whitespace-nowrap ${nicePressed ? 'bg-green-600 hover:bg-green-700 border-green-800' : 'bg-yellow-600 hover:bg-yellow-700 border-yellow-800'} text-white text-xs font-bold py-3 px-4 mr-3 rounded-lg transition-all shadow-lg hover:shadow-xl border-2`}>
+                        Vær hyggelig
+              </button>
+
               <button onClick={handleStopGame}
-                  className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors shadow-lg border-2 border-red-800">
+                  className="bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-6 rounded-lg transition-colors shadow-lg border-2 border-red-800">
                   Avslutt
               </button>
             </div>
