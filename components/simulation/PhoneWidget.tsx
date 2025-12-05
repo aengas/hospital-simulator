@@ -50,8 +50,7 @@ export function PhoneWidget({
         </div>
 
         {showHint && hint && (
-          <div className="absolute z-10 top-full right-6 mt-2 w-64 bg-gray-800 text-white text-sm rounded-lg p-3 shadow-xl">
-            <div className="absolute -top-2 right-4 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-gray-800"></div>
+          <div className="absolute z-10 left-6 right-6 bg-gray-800 text-white text-sm rounded-lg p-3 shadow-xl mb-4">
             {hint}
           </div>
         )}

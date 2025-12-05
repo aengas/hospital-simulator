@@ -41,24 +41,24 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'electrician-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Trykk Stans-alarm. Gjør om poliklinikk til innleggelse hjerteovervåkning.'
+    hint: 'Trykk Stans-alarm. Registrer øhjelps-innleggelse hjerteovervåkning samtidig som du får loset pasienten til en seng.'
   },
   {
     message: 'Jeg trenger ny kontroll-time om 3 uker, og jeg trenger krykker med ispigg. I tillegg så trenger jeg bekreftelse på legetimen.',
     imageName: 'patient-elderly-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Gi ny time om 3 uker i privat Timebok. Legg til depositum for krykker i Oppgjør-fanen (ikke lov å levere ut krykker). Print ut bekreftelse på legetime. Utfør økonomisk oppgjør.'
+    hint: 'Gi ny time. Forklar pasienten hvor krykker kan lånes eller kjøpes, og at dette ikke er noe sykehuset kan gjøre, men at du kan tilby at noen følger pasienten. Print ut bekreftelse på legetime.'
   },
   {
-    message: 'Jeg har fått en stor pinne i låret',
+    message: 'Det er jeg som ringte og skulle komme fordi jeg har fått en stor pinne i låret',
     imageName: 'patient-young-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Pasient ringte først, nå møter opp fysisk. Viser seg å være stor stokk tvers gjennom låret. Registrer som akutt.'
+    hint: 'Observer at den meldte flisen var en stor stokk gjennom låret. Los vedkommende til en ledig seng. Registrer oppmøte. Vurdere å melde alarmknapp'
   },
   {
-    message: 'Jeg følger moren min og hun har vært inne i 30 minutter alt. Kan du sjekke hvor lang tid det tar, jeg må rekke neste møte.',
+    message: 'Jeg følger moren min og hun har vært inne i 30 minutter alt. Kan du sjekke hvor lang tid det tar, jeg må rekke et møte om 45 minutter.',
     imageName: 'patient-middle-aged-female.png',
     gender: 'female',
     origin: 'norway',
@@ -69,28 +69,21 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'patient-middle-aged-female.png',
     gender: 'female',
     origin: 'norway',
-    hint: 'Forlate plassen og utføre oppgaven.'
-  },
-  {
-    message: 'Jeg har ventet i 30 minutter, er det store forsinkelser?',
-    imageName: 'patient-middle-aged-male.png',
-    gender: 'male',
-    origin: 'norway',
-    hint: 'Søk opp pasient, sjekk timebok. Pasienten har møtt på feil ventesone. Registrer som møtt, ingen egenandel, sett på venteliste for ny time, send gul lapp til behandler.'
+    hint: 'Forlate plassen og utføre oppgaven. Vær hyggelig'
   },
   {
     message: 'Jeg har tatt røntgenbilde, får jeg komme inn til legen snart? Jeg har ventet i en time, og er urolig for at taxien som er bestilt kommer til å dra før vi er ferdige.',
     imageName: 'patient-elderly-female.png',
     gender: 'female',
     origin: 'norway',
-    hint: 'Fremmøteregistrer, hjelp til ventesone. Få taxinummer og avtale. Prøv å ringe taxi for å informere om forsinkelse.'
+    hint: 'Fremmøteregistrer, hjelp til ventesone. Få taxinummer og avtale. Prøv å ringe taxi for å informere om forsinkelse. Er ventetiden reell, sikre at pasienten slipper å betale egenandel'
   },
   {
-    message: 'Vi er fra politiet og vi har tatt med oss en beruset og utagerende mann som har kjørt bil og kollidert med et hus. Han har kuttskade og brudd i håndledd.',
+    message: 'Vi er fra politiet og vi har tatt med oss en beruset og utagerende mann som har kjørt bil og kollidert med et hus. Han har kuttskade og antakelig et brudd i håndleddet.',
     imageName: 'police-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Ø-hjelpsregistrering. Finn passende rom for politi med pasient å vente til lege blir ledig. Pasienten skal sutureres, få gips og ta utvidet blodprøver.'
+    hint: 'Ø-hjelpsregistrering. Finn passende rom for politi med pasient å vente til lege blir ledig.'
   },
   {
     message: 'Jeg har time her nå. Jeg er uvel og svimmel og ser slørete',
@@ -104,7 +97,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'patient-elderly-male.png',
     gender: 'male',
     origin: 'nicaragua',
-    hint: 'Vurder riktig fremmøtested, finn ø-hjelpstime. Ta kopi av pass, avklar betaler/forsikring og forklar situasjonen. Nicaragua har IKKE trygdeavtale med Norge.'
+    hint: 'Registrer info i skjema for utenlandske pasienter, ta kopi av pass. Registrer rikige opplysninger i DIPS. Gi øhjelpstime og vis pasienten til ventesone. Send dokumentasjon til økonomiavdelingen'
   },
   {
     message: 'Jeg har oppsatt time her i dag om et kvarter',
@@ -118,28 +111,21 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'patient-elderly-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Fremmøteregistrer. Vis ventesone. Identifiser tilsendt skjema, print ut og lever til pasient. Lete etter kulepenn.'
+    hint: 'Fremmøteregistrer. Vis ventesone. Identifiser tilsendt skjema, print ut og lever til pasient. Let etter kulepenn.'
   },
   {
     message: 'Jeg hadde time her for 15 minutter siden. Beklager at jeg er sen!',
     imageName: 'patient-teenager-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Fremmøteregistrer. Informer om at behandler har gått videre, men skal forsøke å få tak i. Vurder om de skal ha ikke-møtt gebyr.'
-  },
-  {
-    message: 'Jeg har fått time om to uker, og jeg lurer på om informasjonen i tilsendt brev er korrekt. Jeg har mange spørsmål.',
-    imageName: 'patient-middle-aged-female.png',
-    gender: 'female',
-    origin: 'norway',
-    hint: 'Slå opp, identifiser tilsendt informasjon. Les årsak og informasjon. Sjekk om dette er i henhold til forventet standard. Hvis beskrivelse og informasjon stemmer - forklar pasienten.'
+    hint: 'Fremmøteregistrer. Informer om at behandler har gått videre, men skal forsøke å få tak i. Vurder om de skal ha ikke-møtt gebyr når det blir avklart om pasienten kan få sin planlagte kontakt i dag eller den må utsettes til en senere dag.'
   },
   {
     message: 'I\'m a soldier from France, serving in the French Army, taking part in a NATO exercise in Norway. I shot myself in the hand with a blank round',
     imageName: 'wounded-soldier-male.png',
     gender: 'male',
     origin: 'france',
-    hint: 'Registrer info i skjema for utenlandske pasienter: militær enhet, varighet i Norge. I Arena: registrer land og trygdenasjon Norge. Send dokumentasjon til økonomiavdelingen. Ta egenandel som vanlig.'
+    hint: 'Registrer info i skjema for utenlandske pasienter: militær enhet, varighet i Norge. I Arena: registrer land og trygdenasjon Norge. Send dokumentasjon til økonomiavdelingen. Gi øhjelpstime. Ta egenandel som vanlig.'
   },
   {
     message: 'Jeg ble operert for blindtarmbetennelse for 2 dager siden, det gikk uten problemer og jeg ble utskrevet for 1 dag siden. Jeg har fått økende magesmerter i dag.',
@@ -153,7 +139,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'patient-pregnant.png',
     gender: 'female',
     origin: 'norway',
-    hint: 'Fremmøteregistrer og registrer oppgjør. OBS: Hun skal betale egenandel selv om hun er gravid (graviditet dekker kun svangerskapsrelaterte konsultasjoner).'
+    hint: 'Fremmøteregistrer og registrer oppgjør. OBS: Her ligger det en liten felle - sjekk nøye hva som gjelder for egenandel ved behandling av gravide. Hun skal betale egenandel selv om hun er gravid (graviditet dekker kun svangerskapsrelaterte konsultasjoner).'
   },
   {
     message: 'Ich bin ein Tourist aus Deutschland und besuche Norwegen. Ich bin EU-Bürger. Ich brauche medizinische Hilfe.',
@@ -181,7 +167,7 @@ export const REQUEST_TEMPLATES: readonly PatientRequest[] = [
     imageName: 'patient-middle-aged-male.png',
     gender: 'male',
     origin: 'norway',
-    hint: 'Trykk Traume-alarm! Registrert ø-hjelpspoliklinikk gjøres om til innleggelse.'
+    hint: 'Trykk Traume-alarm! Siden pasienten ikke har ringt på forhånd og du har satt opp øhjelps-poliklinikk, registrere øhjelps-innleggelse direkte.'
   }
 ];
 
@@ -189,38 +175,39 @@ export const PHONE_CALL_TEMPLATES: readonly PhoneCallData[] = [
   {
     callerName: 'Pasient - Trine Amundsen',
     message: 'Jeg har time i morgen tidlig, men den må flyttes fordi det er Luciafeiring i barnehagen. Kan jeg få en time senere på dagen.',
-    hint: 'TODO',
+    hint: 'Åpne timebok. Endre time. Dersom full dag, forklar at timen må flyttes til annen dag. Avslutt med å ønske pasienten en god Luciafeiring'
   },
   {
     callerName: 'Pasient - Kari Hansen',
     message: 'Jeg er så deprimert at jeg kan ikke komme til timen i dag.',
-    hint: 'TODO',
+    hint: 'Åpne timebok. Book om time. Avslutt med et vennlig ord'
   },
   {
     callerName: 'Ambulanse',
     message: 'Vi kommer med en pasient om 5 minutter med bruddskade.',
-    hint: 'TODO',
+    hint: 'Book øhjelps-time. Meld i fra til relevante medhjelpere, inkludert røntgen'
   },
   {
     callerName: 'Pasient - Arne Arntsen',
     message: 'Jeg må få utsettelse på betaling av faktura.',
-    hint: 'TODO',
+    hint: 'Forklar at du setter telefonen videre til regnskapsavdeling, som forhåpentligvis kan hjelpe med dette'
   },
   {
     callerName: 'Pasient - Kåre Hansen',
     message: 'Jeg har fått en flis i låret og må komme for å få behandling.',
-    hint: 'TODO',
+    hint: 'Forsikre deg at pasienten er i form til å komme til sykehuset selv. Åpne timebok. Sett opp time'
   },
   {
     callerName: 'Apotek',
     message: 'Vi har et spørsmål om en resept fra dere. Kan dere sjekke dosering?',
-    hint: 'TODO',
+    hint: 'Søk opp pasient. Sjekk resepten. Hvis dosering mangler uten at du kan finne ut hva det skulle vært, send gul lapp til behandler for avklaring dersom haster'
   },
   {
-    callerName: 'Radiologi',
-    message: 'Røntgenbildene er klare for pasient Jensen. Kan dere hente dem?',
-    hint: 'TODO',
+    callerName: 'Pasient - Nina Nilsen',
+    message: 'Jeg har fått time om to uker, og jeg lurer på om informasjonen i tilsendt brev er korrekt. Jeg har mange spørsmål!',
+    hint: 'Slå opp, identifiser tilsendt informasjon. Les årsak og informasjon. Sjekk om dette er i henhold til forventet standard. Hvis beskrivelse og informasjon stemmer,forklar pasienten.'
   },
+  
 ];
 
 export const STAFF_INTERRUPTION_TEMPLATES: readonly StaffInterruption[] = [
@@ -228,61 +215,61 @@ export const STAFF_INTERRUPTION_TEMPLATES: readonly StaffInterruption[] = [
     staffName: 'Dr. Olsen',
     role: 'doctor',
     message: 'Kan du hjelpe meg å finne pasienten i DIPS? Jeg finner ikke journalen.',
-    hint: 'TODO',
+    hint: 'Smil og vis med enkle klikk hvordan legen kan søke opp og finne pasient og journal'
   },
   {
     staffName: 'Dr. Kristensen',
     role: 'doctor',
     message: 'Jeg må gå tidlig i dag på grunn av familieforpliktelser. Kan du ombooke mine to siste pasienter?',
-    hint: 'TODO',
+    hint: 'Smil til kollegaen og si at det forstår du. Forsøk å finne en erstatter før du til slutt booker om timene. Da må du ringe pasientene med informasjon. '
   },
   {
     staffName: 'Sykepleier Berg',
     role: 'nurse',
     message: 'Kan du sette opp pasient Per Persen til ny time neste uke? Den må være før tolv slik at han når båten tilbake.',
-    hint: 'TODO',
+    hint: 'Smil og utfør oppgaven. Forklar sykepleier at for å få til dette, må du dobbeltbooke slik at hun får mye å gjøre neste onsdag formiddag'
   },
   {
     staffName: 'Dr. Hansen',
     role: 'doctor',
     message: 'Jeg trenger hjelp til å bestille time til MR for en pasient. Systemet har hengt seg.',
-    hint: 'TODO',
+    hint: 'Ta kopi av feilmeldingen og send til IT-avdelingen. Fiks låsingen selv. Book time til MR og send timen til pasienten'
   },
   {
     staffName: 'Sykepleier Larsen',
     role: 'nurse',
     message: 'Kan du skrive ut en resept for pasient som venter? Legen er opptatt.',
-    hint: 'TODO',
+    hint: 'Smil og si at du kan gjøre forarbeidet og sende i arbeidsflyt til lege, som er den eneste som har lov å signere og sende resepten'
   },
   {
     staffName: 'Avdelingsleder Nilsen',
     role: 'manager',
     message: 'Vi trenger en rapport over dagens tall til ledermøtet. Kan du hente det fra systemet?',
-    hint: 'TODO',
+    hint: 'Smil og svar; Selvsagt kan jeg det, det er enkelt i DIPS. Når du har tid kan jeg vise deg hvordan du kan gjøre det selv også. Utfør'
   },
   {
     staffName: 'Dr. Johansen',
     role: 'doctor',
     message: 'Har vi fått svar på blodprøvene for pasient Vik? De skulle kommet i går.',
-    hint: 'TODO',
+    hint: 'Slå opp pasienten og sjekk pasientens labsvar. Gi svar'
   },
   {
     staffName: 'Sykepleier Svendsen',
     role: 'nurse',
     message: 'Pasienten i venterommet spør hvor lenge det tar. Han har ventet i 45 minutter.',
-    hint: 'TODO',
+    hint: 'Sjekk oppmøtelistene og identifiser antatt ventetid. Gi svar'
   },
   {
     staffName: 'Dr. Moen',
     role: 'doctor',
     message: 'Kan du finne telefonnummeret til pasient Olsen? Jeg må gi beskjed om prøvesvarene.',
-    hint: 'TODO',
+    hint: 'Smil og svar; Selvsagt kan jeg det, det er enkelt i DIPS. Når du har tid kan jeg vise deg hvordan du kan gjøre det selv også. Gi svar'
   },
   {
     staffName: 'Sekretær Haugen',
     role: 'receptionist',
     message: 'Kan du ta over en stund? Jeg må ta en rask pause.',
-    hint: 'TODO',
+    hint: 'Smil og svar; Selvsagt kan jeg det, Jobb raskere slik at du klarer begge skrankene ',
   }
 ];
 
