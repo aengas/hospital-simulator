@@ -6,4 +6,5 @@ export type PatientRequest = {
   gender: 'male' | 'female';
   origin: PatientOrigin;
   hint: string;
+  isEmergency: boolean;
 };

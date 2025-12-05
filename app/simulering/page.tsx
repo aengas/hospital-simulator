@@ -178,7 +178,8 @@ export default function SimuleringPage() {
                   <PatientAvatar patientType={queueState.currentPatient.type}
                                  name={queueState.currentPatient.name}
                                  imageName={queueState.currentPatient.imageName}
-                                 size="large"/>
+                                 size="large"
+                                 isEmergency={queueState.currentPatient.isEmergency}/>
                   
                   <div className="mt-8 flex justify-center">
                     <PatientRequest patient={queueState.currentPatient}

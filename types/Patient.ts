@@ -11,4 +11,5 @@ export type Patient = {
   timestamp: number;
   origin: PatientOrigin;
   hint: string;
+  isEmergency: boolean;
 };

@@ -89,5 +89,6 @@ export function generatePatient(): Patient {
         timestamp: Date.now(),
         origin: request.origin,
         hint: request.hint,
+        isEmergency: request.isEmergency
     };
 }

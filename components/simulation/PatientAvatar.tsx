@@ -6,6 +6,7 @@ type PatientAvatarProps = {
   name: string;
   imageName?: string;
   size?: 'small' | 'medium' | 'large';
+  isEmergency?: boolean
 };
 
 type SizeConfig = {
@@ -47,7 +48,8 @@ export function PatientAvatar({
   patientType, 
   name, 
   imageName,
-  size = 'large' 
+  size = 'large',
+  isEmergency = false
 }: PatientAvatarProps) {
   const config = SIZE_CONFIGS[size];
   const imagePath = buildImagePath(patientType, imageName);
@@ -65,6 +67,12 @@ export function PatientAvatar({
           className="object-contain"
           priority
         />
+        {isEmergency && (
+          <div className="absolute -top-0 -left-0 bg-red-600 rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg"
+               title="Ø-hjelp">
+            <span className="text-white text-sm font-bold">✚</span>
+          </div>
+        )}
       </div>
       {showName && (
         <p className="mt-4 text-xl font-semibold text-green-900">

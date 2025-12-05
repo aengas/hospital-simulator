@@ -23,8 +23,9 @@ export function QueueDisplay({ patients }: QueueDisplayProps) {
                     <PatientAvatar patientType={patient.type}
                                    name={patient.name}
                                    imageName={patient.imageName}
-                                   size="small" />
-                    <div className="absolute mt-2 -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm">
+                                   size="small"
+                                   isEmergency={patient.isEmergency} />
+                    <div className="absolute mt-2 -top-2 -right-1 bg-orange-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-sm">
                         {index + 1}
                     </div>
                 </div>
