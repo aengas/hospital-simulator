@@ -4,4 +4,5 @@ export type StaffInterruption = {
   staffName: string;
   role: StaffRole;
   message: string;
+  hint: string;
 };

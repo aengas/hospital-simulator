@@ -208,6 +208,7 @@ export default function SimuleringPage() {
                 isOnCall={isOnCall}
                 callerName={currentCall?.callerName ?? null}
                 message={currentCall?.message ?? null}
+                hint={currentCall?.hint ?? null}
                 onAnswer={answerCall}
                 onHangUp={hangUpCall}
               />

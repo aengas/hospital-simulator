@@ -189,30 +189,37 @@ export const PHONE_CALL_TEMPLATES: readonly PhoneCallData[] = [
   {
     callerName: 'Pasient - Trine Amundsen',
     message: 'Jeg har time i morgen tidlig, men den må flyttes fordi det er Luciafeiring i barnehagen. Kan jeg få en time senere på dagen.',
+    hint: 'TODO',
   },
   {
     callerName: 'Pasient - Kari Hansen',
     message: 'Jeg er så deprimert at jeg kan ikke komme til timen i dag.',
+    hint: 'TODO',
   },
   {
     callerName: 'Ambulanse',
     message: 'Vi kommer med en pasient om 5 minutter med bruddskade.',
+    hint: 'TODO',
   },
   {
     callerName: 'Pasient - Arne Arntsen',
     message: 'Jeg må få utsettelse på betaling av faktura.',
+    hint: 'TODO',
   },
   {
     callerName: 'Pasient - Kåre Hansen',
     message: 'Jeg har fått en flis i låret og må komme for å få behandling.',
+    hint: 'TODO',
   },
   {
     callerName: 'Apotek',
     message: 'Vi har et spørsmål om en resept fra dere. Kan dere sjekke dosering?',
+    hint: 'TODO',
   },
   {
     callerName: 'Radiologi',
     message: 'Røntgenbildene er klare for pasient Jensen. Kan dere hente dem?',
+    hint: 'TODO',
   },
 ];
 
@@ -220,52 +227,62 @@ export const STAFF_INTERRUPTION_TEMPLATES: readonly StaffInterruption[] = [
   {
     staffName: 'Dr. Olsen',
     role: 'doctor',
-    message: 'Kan du hjelpe meg å finne pasienten i DIPS? Jeg finner ikke journalen.'
+    message: 'Kan du hjelpe meg å finne pasienten i DIPS? Jeg finner ikke journalen.',
+    hint: 'TODO',
   },
   {
     staffName: 'Dr. Kristensen',
     role: 'doctor',
-    message: 'Jeg må gå tidlig i dag på grunn av familieforpliktelser. Kan du ombooke mine to siste pasienter?'
+    message: 'Jeg må gå tidlig i dag på grunn av familieforpliktelser. Kan du ombooke mine to siste pasienter?',
+    hint: 'TODO',
   },
   {
     staffName: 'Sykepleier Berg',
     role: 'nurse',
-    message: 'Kan du sette opp pasient Per Persen til ny time neste uke? Den må være før tolv slik at han når båten tilbake.'
+    message: 'Kan du sette opp pasient Per Persen til ny time neste uke? Den må være før tolv slik at han når båten tilbake.',
+    hint: 'TODO',
   },
   {
     staffName: 'Dr. Hansen',
     role: 'doctor',
-    message: 'Jeg trenger hjelp til å bestille time til MR for en pasient. Systemet har hengt seg.'
+    message: 'Jeg trenger hjelp til å bestille time til MR for en pasient. Systemet har hengt seg.',
+    hint: 'TODO',
   },
   {
     staffName: 'Sykepleier Larsen',
     role: 'nurse',
-    message: 'Kan du skrive ut en resept for pasient som venter? Legen er opptatt.'
+    message: 'Kan du skrive ut en resept for pasient som venter? Legen er opptatt.',
+    hint: 'TODO',
   },
   {
     staffName: 'Avdelingsleder Nilsen',
     role: 'manager',
-    message: 'Vi trenger en rapport over dagens tall til ledermøtet. Kan du hente det fra systemet?'
+    message: 'Vi trenger en rapport over dagens tall til ledermøtet. Kan du hente det fra systemet?',
+    hint: 'TODO',
   },
   {
     staffName: 'Dr. Johansen',
     role: 'doctor',
-    message: 'Har vi fått svar på blodprøvene for pasient Vik? De skulle kommet i går.'
+    message: 'Har vi fått svar på blodprøvene for pasient Vik? De skulle kommet i går.',
+    hint: 'TODO',
   },
   {
     staffName: 'Sykepleier Svendsen',
     role: 'nurse',
-    message: 'Pasienten i venterommet spør hvor lenge det tar. Han har ventet i 45 minutter.'
+    message: 'Pasienten i venterommet spør hvor lenge det tar. Han har ventet i 45 minutter.',
+    hint: 'TODO',
   },
   {
     staffName: 'Dr. Moen',
     role: 'doctor',
-    message: 'Kan du finne telefonnummeret til pasient Olsen? Jeg må gi beskjed om prøvesvarene.'
+    message: 'Kan du finne telefonnummeret til pasient Olsen? Jeg må gi beskjed om prøvesvarene.',
+    hint: 'TODO',
   },
   {
     staffName: 'Sekretær Haugen',
     role: 'receptionist',
     message: 'Kan du ta over en stund? Jeg må ta en rask pause.',
+    hint: 'TODO',
   }
 ];
 

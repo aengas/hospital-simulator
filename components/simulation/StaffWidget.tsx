@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import type { StaffInterruption } from '@/types/StaffInterruption';
 
 type StaffWidgetProps = {
@@ -37,9 +38,11 @@ export function StaffWidget({
   onAcknowledge, 
   onDismiss 
 }: StaffWidgetProps) {
+  const [showHint, setShowHint] = useState(false);
+
   if (isTalking && interruption) {
     return (
-      <div className="bg-white rounded-lg shadow-xl p-6 border-4 border-blue-600">
+      <div className="bg-white rounded-lg shadow-xl p-6 border-4 border-blue-600 relative">
         <div className="text-center mb-4">
           <div className="text-5xl mb-3">{getRoleEmoji(interruption.role)}</div>
           <h3 className="text-lg font-bold text-blue-900 mb-1">
@@ -51,8 +54,26 @@ export function StaffWidget({
         </div>
         
         <div className="bg-gray-100 rounded-lg p-3 mb-4 max-h-48 overflow-y-auto">
-          <p className="text-sm text-gray-800">{interruption.message}</p>
+          <div className="flex items-start gap-2">
+            <p className="text-sm text-gray-800 flex-1">{interruption.message}</p>
+            <div 
+              className="flex-shrink-0"
+              onMouseEnter={() => setShowHint(true)}
+              onMouseLeave={() => setShowHint(false)}
+            >
+              <div className="px-2 py-1 rounded bg-blue-300 text-white text-xs font-semibold cursor-help">
+                Hint
+              </div>
+            </div>
+          </div>
         </div>
+
+        {showHint && (
+          <div className="absolute z-10 top-full right-6 mt-2 w-64 bg-gray-800 text-white text-sm rounded-lg p-3 shadow-xl">
+            <div className="absolute -top-2 right-4 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-gray-800"></div>
+            {interruption.hint}
+          </div>
+        )}
 
         <button
           onClick={onDismiss}
